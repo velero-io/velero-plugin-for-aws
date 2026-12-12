@@ -527,7 +527,7 @@ func TestValidateStorageClass(t *testing.T) {
 		assert.NoError(t, validateStorageClass(valid), valid)
 	}
 
-	for _, archive := range []string{"GLACIER", "DEEP_ARCHIVE", "glacier"} {
+	for _, archive := range []string{"GLACIER", "DEEP_ARCHIVE"} {
 		assert.ErrorContains(t, validateStorageClass(archive), "is not supported", archive)
 	}
 }

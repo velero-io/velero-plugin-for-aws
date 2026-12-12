@@ -271,8 +271,9 @@ var archiveStorageClasses = []types.StorageClass{
 
 // validateStorageClass only rejects the archive classes. Other values are passed
 // through as is, so S3-compatible backends can use their own storage classes.
+// The match is exact, like S3's own: a lowercase "glacier" isn't a storage class.
 func validateStorageClass(storageClass string) error {
-	if slices.Contains(archiveStorageClasses, types.StorageClass(strings.ToUpper(storageClass))) {
+	if slices.Contains(archiveStorageClasses, types.StorageClass(storageClass)) {
 		return errors.Errorf("%s %s is not supported: objects in it can't be read without restoring them first", storageClassKey, storageClass)
 	}
 	return nil
